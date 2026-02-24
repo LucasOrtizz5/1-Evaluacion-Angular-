@@ -1,4 +1,28 @@
-<div class="container mt-5">
-  <h1 class="text-primary">Bootstrap funcionando 🚀</h1>
-  <button class="btn btn-success">Test Button</button>
+<div class="container mt-4">
+  <div class="row">
+
+    <div
+      class="col-md-4 col-lg-3 mb-4"
+      *ngFor="let character of characters"
+    >
+      <div class="card h-100 shadow-sm">
+        <img
+          [src]="character.image"
+          class="card-img-top"
+          [alt]="character.name"
+        >
+
+        <div class="card-body">
+          <h5 class="card-title">
+            {{ character.name }}
+          </h5>
+
+          <p class="card-text">
+            {{ character.species }} - {{ character.status }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </div>
