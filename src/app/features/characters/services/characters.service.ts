@@ -10,9 +10,10 @@ export class CharactersService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'https://rickandmortyapi.com/api/character';
 
-  getCharacters(): Observable<ApiResponse> {
-    return this.http.get<ApiResponse>(this.apiUrl);
+  getCharacters(page: number = 1, name: string = '') {
+    return this.http.get<ApiResponse>(
+      `https://rickandmortyapi.com/api/character?page=${page}&name=${name}`
+    );
   }
 }

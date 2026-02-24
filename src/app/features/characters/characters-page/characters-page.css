@@ -1,0 +1,13 @@
+/* Limita el ancho de la barra de búsqueda */
+.search-bar-custom {
+	max-width: 350px;
+	width: 100%;
+}
+
+.search-input-custom {
+	min-width: 0;
+}
+
+.search-btn-custom {
+	margin-left: 8px !important;
+}
