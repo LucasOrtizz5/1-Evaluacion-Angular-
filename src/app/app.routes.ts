@@ -20,6 +20,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'characters'
+    loadComponent: () => import('./features/not-found.component').then(m => m.NotFoundComponent)
   }
 ];
