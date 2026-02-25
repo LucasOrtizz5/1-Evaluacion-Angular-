@@ -16,4 +16,16 @@ export class CharactersService {
       `https://rickandmortyapi.com/api/character?page=${page}&name=${name}`
     );
   }
+
+  getCharacterById(id: number) {
+    return this.http.get<any>(
+      `https://rickandmortyapi.com/api/character/${id}`
+    );
+  }
+
+  getEpisodesByIds(ids: string) {
+    return this.http.get<any>(
+      `https://rickandmortyapi.com/api/episode/${ids}`
+    );
+  }
 }

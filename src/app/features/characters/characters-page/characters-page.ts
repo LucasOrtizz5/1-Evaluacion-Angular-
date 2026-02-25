@@ -1,11 +1,14 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CharactersService } from '../services/characters.service';
-import { Character, ApiResponse } from '../interfaces/character.interface';
+import { Character} from '../interfaces/character.interface';
 import { computed } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { BreadcrumbComponent } from '../../../shared/breadcrumb/breadcrumb';
 
 @Component({
   selector: 'app-characters-page',
   standalone: true,
+  imports: [RouterLink, BreadcrumbComponent],
   templateUrl: './characters-page.html',
   styleUrl: './characters-page.css',
 })

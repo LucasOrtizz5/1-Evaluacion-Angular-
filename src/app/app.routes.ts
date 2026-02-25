@@ -8,6 +8,12 @@ export const routes: Routes = [
         .then(m => m.CharactersPage)
   },
   {
+    path: 'characters/:id',
+    loadComponent: () =>
+      import('./features/characters/character-detail/character-detail')
+        .then(m => m.CharacterDetailComponent)
+  },
+  {
     path: '',
     redirectTo: 'characters',
     pathMatch: 'full'

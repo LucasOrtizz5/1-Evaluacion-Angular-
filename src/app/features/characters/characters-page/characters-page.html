@@ -1,10 +1,9 @@
 <div class="container-xl mt-3">
   <div class="mb-3">
-    <nav class="bg-black bg-opacity-50 p-2 rounded">
-      <a routerLink="/" class="text-decoration-none"> Home </a>
-      <span class="mx-2 text-secondary">/</span>
-      <span class="text-secondary">Characters</span>
-    </nav>
+    <app-breadcrumb [items]="[
+      { label: 'Home', url: '/' },
+      { label: 'Characters' }
+    ]"></app-breadcrumb>
   </div>
 
   <div class="mb-4 d-flex justify-content-start">
@@ -35,14 +34,16 @@
   <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4">
     @for (character of visibleCharacters(); track character.id) {
       <div class="col">
-        <div class="card bg-dark text-light border-0 h-100">
-                  <img [src]="character.image" class="card-img-top img-fluid w-100 rounded-3" [alt]="character.name" style="object-fit: cover; height: 150px;">
-          <div class="card-body">
-            <h5 class="card-title">
-              {{ character.name }}
-            </h5>
+        <a [routerLink]="['/characters', character.id]" class="text-decoration-none">
+          <div class="card bg-dark text-light border-0 h-100">
+            <img [src]="character.image" class="card-img-top img-fluid w-100 rounded-3" [alt]="character.name" style="object-fit: cover; height: 150px;">
+            <div class="card-body">
+              <h5 class="card-title">
+                {{ character.name }}
+              </h5>
+            </div>
           </div>
-        </div>
+        </a>
       </div>
     }
   </div>
