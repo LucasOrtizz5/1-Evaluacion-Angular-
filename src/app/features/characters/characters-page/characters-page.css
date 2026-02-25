@@ -4,8 +4,10 @@
 	width: 100%;
 }
 
-.search-input-custom {
+.form-control::placeholder {
 	min-width: 0;
+		color: #6c757d;
+		opacity: 1;
 }
 
 .search-btn-custom {

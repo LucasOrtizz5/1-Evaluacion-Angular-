@@ -15,13 +15,18 @@ export class CharactersPage implements OnInit {
 
   characters = signal<Character[]>([]);
 
-  // Solo los primeros 10 personajes para mostrar
-  visibleCharacters = computed(() => this.characters().slice(0, 10));
+  // Solo los 10 personajes correctos para la página local
+  visibleCharacters = computed(() => {
+    const localPage = this.currentPage();
+    const start = ((localPage - 1) % 2) * 10;
+    return this.characters().slice(start, start + 10);
+  });
   isLoading = signal(true);
   hasError = signal(false);
 
   currentPage = signal(1);
-  totalPages = signal(0);
+  totalPages = signal(0); // total de páginas locales
+  apiPage = signal(1); // página real de la API
 
   searchTerm = signal('');
 
@@ -33,12 +38,19 @@ export class CharactersPage implements OnInit {
     this.isLoading.set(true);
     this.hasError.set(false);
 
+    // Calcular la página de la API
+    const localPage = this.currentPage();
+    const apiPage = Math.ceil(localPage / 2);
+    this.apiPage.set(apiPage);
+
     this.charactersService
-      .getCharacters(this.currentPage(), this.searchTerm())
+      .getCharacters(apiPage, this.searchTerm())
       .subscribe({
         next: (response) => {
           this.characters.set(response.results);
-          this.totalPages.set(response.info.pages);
+          // Calcular el total de páginas locales
+          const totalCharacters = response.info.count;
+          this.totalPages.set(Math.ceil(totalCharacters / 10));
           this.isLoading.set(false);
         },
         error: () => {
