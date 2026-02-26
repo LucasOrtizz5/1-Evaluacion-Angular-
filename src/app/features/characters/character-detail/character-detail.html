@@ -24,7 +24,10 @@
                 <span>Name:</span> {{ character()!.name }}
               </p>
               <p class="mb-1">
-                <span>Status:</span> {{ character()!.status | translate:'status' }}
+                <span>Status:</span>
+                <span [ngClass]="character()!.status | statusColor">
+                  {{ character()!.status | translate:'status' }}
+                </span>
               </p>
               <p class="mb-1">
                 <span>Species:</span> {{ character()!.species }}

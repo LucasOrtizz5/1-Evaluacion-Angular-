@@ -4,6 +4,8 @@ import { ActivatedRoute } from '@angular/router';
 import { CharactersService } from '../services/characters.service';
 import { Character } from '../interfaces/character.interface';
 import { TranslatePipe } from '../../../shared/pipes/translate-pipe';
+import { StatusColorPipe } from '../../../shared/pipes/status-color-pipe';
+import { NgClass } from '@angular/common';
 
 interface Episode {
   id: number;
@@ -14,7 +16,7 @@ interface Episode {
 @Component({
   selector: 'app-character-detail',
   standalone: true,
-  imports: [BreadcrumbComponent, TranslatePipe],
+  imports: [BreadcrumbComponent, TranslatePipe, StatusColorPipe, NgClass],
   templateUrl: './character-detail.html',
   styleUrl: './character-detail.css',
 })

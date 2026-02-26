@@ -10,11 +10,17 @@ export class CharactersService {
 
   private http = inject(HttpClient);
 
+  private cache = new Map<number, ApiResponse>();
 
-  getCharacters(page: number = 1, name: string = '') {
-    return this.http.get<ApiResponse>(
-      `https://rickandmortyapi.com/api/character?page=${page}&name=${name}`
-    );
+  getCharacters(page: number = 1, name?: string) {
+
+    let url = `https://rickandmortyapi.com/api/character?page=${page}`;
+
+    if (name && name.trim().length > 0) {
+      url += `&name=${name}`;
+    }
+
+    return this.http.get<ApiResponse>(url);
   }
 
   getCharacterById(id: number) {
