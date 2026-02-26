@@ -24,13 +24,13 @@
                 <span>Name:</span> {{ character()!.name }}
               </p>
               <p class="mb-1">
-                <span>Status:</span> {{ character()!.status }}
+                <span>Status:</span> {{ character()!.status | translate:'status' }}
               </p>
               <p class="mb-1">
                 <span>Species:</span> {{ character()!.species }}
               </p>
               <p class="mb-1">
-                <span>Gender:</span> {{ character()!.gender }}
+                <span>Gender:</span> {{ character()!.gender | translate:'gender' }}
               </p>
               <p class="mb-1">
                 <span>Origin:</span> {{ character()!.origin.name }}

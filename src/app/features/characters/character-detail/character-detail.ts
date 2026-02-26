@@ -3,6 +3,7 @@ import { BreadcrumbComponent } from '../../../shared/breadcrumb/breadcrumb';
 import { ActivatedRoute } from '@angular/router';
 import { CharactersService } from '../services/characters.service';
 import { Character } from '../interfaces/character.interface';
+import { TranslatePipe } from '../../../shared/pipes/translate-pipe';
 
 interface Episode {
   id: number;
@@ -13,11 +14,11 @@ interface Episode {
 @Component({
   selector: 'app-character-detail',
   standalone: true,
-  imports: [BreadcrumbComponent],
+  imports: [BreadcrumbComponent, TranslatePipe],
   templateUrl: './character-detail.html',
   styleUrl: './character-detail.css',
 })
-export class CharacterDetailComponent implements OnInit {
+export class CharacterDetail implements OnInit {
 
   private route = inject(ActivatedRoute);
   private charactersService = inject(CharactersService);

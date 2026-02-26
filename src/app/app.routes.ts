@@ -11,7 +11,7 @@ export const routes: Routes = [
     path: 'characters/:id',
     loadComponent: () =>
       import('./features/characters/character-detail/character-detail')
-        .then(m => m.CharacterDetailComponent)
+        .then(m => m.CharacterDetail)
   },
   {
     path: '',
